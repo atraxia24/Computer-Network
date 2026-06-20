@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Networks - Strategic Exam Analysis</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --background-color: #f8fafc;
+            --card-background: #ffffff;
+            --text-color: #334155;
+            --border-color: #e2e8f0;
+            
+            /* Priority Colors */
+            --priority-critical: #ef4444;
+            --priority-high: #f97316;
+            --priority-medium: #eab308;
+            --priority-low: #10b981;
+            
+            /* Trend Colors */
+            --trend-up: #ef4444;
+            --trend-stable: #3b82f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .nav-shortcuts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .nav-shortcuts a {
+            background-color: white;
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .nav-shortcuts a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 3rem;
+            font-size: 1.8rem;
+        }
+
+        .chapter-card {
+            background-color: var(--card-background);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 6px solid var(--secondary-color);
+        }
+
+        .topic-box {
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .topic-title {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .badge.critical { background-color: var(--priority-critical); }
+        .badge.high { background-color: var(--priority-high); }
+        .badge.medium { background-color: var(--priority-medium); color: #1e293b; }
+        .badge.low { background-color: var(--priority-low); }
+        .badge.trend-up { background-color: #fee2e2; color: var(--trend-up); border: 1px solid #fca5a5; }
+        .badge.trend-stable { background-color: #dbeafe; color: var(--trend-stable); border: 1px solid #93c5fd; }
+
+        .pyq-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .pyq-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pyq-list li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -0.25rem;
+        }
+
+        .year-tag {
+            font-weight: bold;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .strategy-box {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+
+        .strategy-box h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: white;
+        }
+
+        table th, table td {
+            border: 1px solid var(--border-color);
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .rank-table tr:nth-child(1) td:first-child { border-left: 5px solid var(--priority-critical); }
+        .rank-table tr:nth-child(2) td:first-child { border-left: 5px solid var(--priority-high); }
+        .rank-table tr:nth-child(3) td:first-child { border-left: 5px solid var(--priority-medium); }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Computer Networks Strategic Blueprint</h1>
+    <p>MAKAUT Architecture-Based Intelligent Pattern Tracker & Exam Predictor (EC602 / PCC-CS602)</p>
+</header>
+
+<div class="container">
+    
+    <div class="nav-shortcuts">
+        <a href="#ch1">Ch 1: Physical Layer</a>
+        <a href="#ch2">Ch 2: Data Link Layer</a>
+        <a href="#ch3">Ch 3: Network Layer</a>
+        <a href="#ch4">Ch 4: Transport Layer</a>
+        <a href="#ch5">Ch 5: Application & Security</a>
+        <a href="#trends">Trend Analysis</a>
+        <a href="#blueprint">Master Blueprint</a>
+    </div>
+
+    <h2 class="section-title" id="ch1">Chapter 1: Introduction & Physical Layer</h2>
+    <div class="chapter-card">
+        
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic A: Network Architecture, Topologies, and Switching</h3>
+                <div class="badge-container">
+                    <span class="badge high">Importance: High</span>
+                    <span class="badge trend-up">Trend: ↑ Increasing</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 85% (Structural routing comparison or layout formula is highly probable)</p>
+            <ul class="pyq-list">
+                <li>If there are $n$ number of nodes in a network, then how many physical links are required in case of MESH Topology? <span class="year-tag">(2024-2025)</span></li>
+                <li>Compare and contrast between Circuit Switching and Packet Switching. <span class="year-tag">(2024-2025)</span></li>
+                <li>Discuss Mesh topology along with a diagram. <span class="year-tag">(2024-2025)</span></li>
+            </ul>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic B: Transmission Media & Multiplexing</h3>
+                <div class="badge-container">
+                    <span class="badge high">Importance: High</span>
+                    <span class="badge trend-stable">Trend: → Stable</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 80%</p>
+            <ul class="pyq-list">
+                <li>Discuss the working of Twisted pair cable. <span class="year-tag">(2022-2023)</span></li>
+                <li>What is optical fiber? State the advantages of using optical fiber in computer network. <span class="year-tag">(2022-2023)</span></li>
+                <li>Which multiplexing technique shifts each signal to a different carrier frequency? <span class="year-tag">(2023-2024)</span></li>
+                <li>In synchronous TDM, for $n$ signal sources of the same data rate, what will be the number of slots in each frame? <span class="year-tag">(2023-2024)</span></li>
+                <li>Define Data Rate in terms of transmission. <span class="year-tag">(2024-2025)</span></li>
+            </ul>
+        </div>
+
+        <div class="grid-2">
+            <div class="strategy-box">
+                <h4>🎯 Must-Study Topics</h4>
+                <p>Comparison between Circuit and Packet Switching; guided transmission characteristics (Optical Fiber advantages).</p>
+            </div>
+            <div class="strategy-box">
+                <h4>⚠️ Low-Return Focus</h4>
+                <p>Standard textbook definitions of simple topologies (except for Mesh structural mathematical parameters).</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="ch2">Chapter 2: Data Link Layer & MAC Sublayer</h2>
+    <div class="chapter-card" style="border-left-color: var(--priority-critical);">
+        
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic A: Error Detection & Correction (Hamming Code, CRC, VRC)</h3>
+                <div class="badge-container">
+                    <span class="badge critical">Importance: Critical</span>
+                    <span class="badge trend-up">Trend: ↑ Increasing</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 95% (A numerical on either CRC or Hamming code calculation is a standard layout requirement)</p>
+            <ul class="pyq-list">
+                <li>What is the Hamming Distance between two equal codewords? <span class="year-tag">(2023-2024)</span></li>
+                <li>Discuss about VRC with an example. <span class="year-tag">(2022-2023)</span></li>
+                <li>Which technique is used to detect and correct single bit error? <span class="year-tag">(2024-2025)</span></li>
+                <li>Explain CRC with a suitable example. <span class="year-tag">(2024-2025)</span></li>
+                <li>Let us assume that data 111001101 is transmitted and the received code is 110001101. Now from the received code, let us detect and correct the error using Hamming code. <span class="year-tag">(2024-2025)</span></li>
+            </ul>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic B: Data Link Layer Protocols (Flow & Error Control)</h3>
+                <div class="badge-container">
+                    <span class="badge critical">Importance: Critical</span>
+                    <span class="badge trend-up">Trend: ↑ Increasing</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 95%</p>
+            <ul class="pyq-list">
+                <li>Receiving window of selective repeat ARQ is? <span class="year-tag">(2022-2023)</span></li>
+                <li>Write short notes on: (i) Protocol using selective repeat (ii) Stop and Wait protocol. <span class="year-tag">(2022-2023)</span></li>
+                <li>What is piggybacking? Discuss its advantages. <span class="year-tag">(2023-2024)</span></li>
+                <li>With diagram explain Go-Back-N protocol. <span class="year-tag">(2023-2024)</span></li>
+                <li>The technique of temporarily delaying outgoing acknowledgements so that they can be hooked onto the next outgoing data frame is called? <span class="year-tag">(2024-2025)</span></li>
+                <li>State one advantage and disadvantage of Independent Acknowledgement and Cumulative acknowledgement each. In Go Back N ARQ if both the sender window size and receiver window size is 1 then what does it indicate? <span class="year-tag">(2024-2025)</span></li>
+            </ul>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic C: Framing & Bit Stuffing</h3>
+                <div class="badge-container">
+                    <span class="badge high">Importance: High</span>
+                    <span class="badge trend-stable">Trend: → Stable</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 90%</p>
+            <ul class="pyq-list">
+                <li>What is meant by bit stuffing and why it is used? <span class="year-tag">(2022-2023)</span></li>
+                <li>In bit stuffing when is an extra 0 bit stuffed to the data section of the frame? <span class="year-tag">(2023-2024)</span></li>
+                <li>Explain bit stuffing method with a suitable example. <span class="year-tag">(2024-2025)</span></li>
+            </ul>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic D: MAC Sublayer & Multiple Access Protocols</h3>
+                <div class="badge-container">
+                    <span class="badge critical">Importance: Critical</span>
+                    <span class="badge trend-stable">Trend: → Stable</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 90%</p>
+            <ul class="pyq-list">
+                <li>Compare between CSMA/CD and CSMA/CA. <span class="year-tag">(2022-2023)</span></li>
+                <li>What are the functions of MAC sublayer? <span class="year-tag">(2023-2024 / 2024-2025)</span></li>
+                <li>Discuss the working principle of pure ALOHA and slotted ALOHA. What is the vulnerable time in pure and slotted ALOHA? <span class="year-tag">(2023-2024)</span></li>
+                <li>What is the maximum efficiency achievable in Pure Aloha? <span class="year-tag">(2024-2025)</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="ch3">Chapter 3: Network Layer</h2>
+    <div class="chapter-card" style="border-left-color: var(--priority-critical);">
+        
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic A: IP Addressing & Subnetting (IPv4, CIDR Numericals)</h3>
+                <div class="badge-container">
+                    <span class="badge critical">Importance: Critical</span>
+                    <span class="badge trend-up">Trend: ↑ Rocketing</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 100% (High-value engineering numerical is certain)</p>
+            <ul class="pyq-list">
+                <li>An ISP is granted a block of addresses starting with 190.100.0.0/16. Design the sub-blocks for three groups of customers... <span class="year-tag">(2024-2025)</span></li>
+                <li>Classless Inter-domain Routing (CIDR) Longest Prefix Match interface routing selection problem. <span class="year-tag">(2024-2025)</span></li>
+                <li>What is the first address of a block of classless addresses if one of the addresses is 12.2.2.76/27? <span class="year-tag">(2023-2024)</span></li>
+                <li>A block of 16 addresses is granted to a small organization. If one of the addresses is 205.16.37.39/28, find first and last address. <span class="year-tag">(2023-2024)</span></li>
+                <li>What do you mean by subnetting and supernetting? <span class="year-tag">(2024-2025)</span></li>
+            </ul>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic B: Routing Algorithms (Distance Vector & RIP)</h3>
+                <div class="badge-container">
+                    <span class="badge critical">Importance: Critical</span>
+                    <span class="badge trend-up">Trend: ↑ Increasing</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 95%</p>
+            <ul class="pyq-list">
+                <li>Explain Distance Vector Routing algorithm with an example. What do you mean by count to infinity problem? How this problem is addressed? <span class="year-tag">(2024-2025)</span></li>
+                <li>Explain the two node instability problem in Distance vector routing and discuss solutions. <span class="year-tag">(2023-2024)</span></li>
+                <li>Explain the concept of RIP. <span class="year-tag">(2022-2023)</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="ch4">Chapter 4: Transport Layer</h2>
+    <div class="chapter-card" style="border-left-color: var(--priority-high);">
+        
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic A: TCP/UDP Principles & Three-Way Handshaking</h3>
+                <div class="badge-container">
+                    <span class="badge high">Importance: High</span>
+                    <span class="badge trend-stable">Trend: → Stable</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 90%</p>
+            <ul class="pyq-list">
+                <li>With diagram explain three way handshaking in TCP. <span class="year-tag">(2023-2024)</span></li>
+                <li>Draw the TCP header and explain its parts. <span class="year-tag">(2022-2023)</span></li>
+                <li>Suppose that the UDP receiver computes the Internet checksum... Can the receiver be absolutely sure that no bit errors have occurred? Explain. <span class="year-tag">(2023-2024)</span></li>
+            </ul>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic B: Traffic Management & Congestion Control</h3>
+                <div class="badge-container">
+                    <span class="badge critical">Importance: Critical</span>
+                    <span class="badge trend-stable">Trend: → Anchor Topic</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 98% (Appears consistently as a high-value structured question)</p>
+            <ul class="pyq-list">
+                <li>Explain briefly how the leaky-bucket and token bucket algorithm works. How can these two algorithms be combined to get the most optimized quality of service? <span class="year-tag">(2023-2024)</span></li>
+                <li>Explain Leaky Bucket algorithm. Briefly explain different open loop congestion techniques. <span class="year-tag">(2024-2025)</span></li>
+                <li>Explain token bucket algorithm. <span class="year-tag">(2022-2023)</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="ch5">Chapter 5: Application Layer & Network Security</h2>
+    <div class="chapter-card" style="border-left-color: var(--priority-medium);">
+        
+        <div class="topic-box">
+            <div class="topic-header">
+                <h3 class="topic-title">Topic A: Core Protocols & Security Frameworks</h3>
+                <div class="badge-container">
+                    <span class="badge high">Importance: High</span>
+                    <span class="badge trend-up">Trend: ↑ Increasing</span>
+                </div>
+            </div>
+            <p><strong>Probability Prediction:</strong> 85%</p>
+            <ul class="pyq-list">
+                <li>How does a packet filter firewall work? <span class="year-tag">(2023-2024)</span></li>
+                <li>With a block diagram explain symmetric key encryption. <span class="year-tag">(2023-2024)</span></li>
+                <li>Write short notes on: DNS, FTP, TELNET, Firewall. <span class="year-tag">(2024-2025)</span></li>
+                <li>Explain how FTP can be used to browse website? <span class="year-tag">(2022-2023)</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="trends">Recent Year Trend Analysis</h2>
+    <div class="chapter-card" style="border-left-color: #3b82f6;">
+        <table class="rank-table">
+            <thead>
+                <tr>
+                    <th>Structural Shift Parameter</th>
+                    <th>Historical Baseline</th>
+                    <th>Modern Paper Setter Trend</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>IP Subnetting Depth</strong></td>
+                    <td>Basic Classful explanations and simple masks.</td>
+                    <td>Complex design engineering: variable customer requirements and Longest Prefix Match algorithms.</td>
+                </tr>
+                <tr>
+                    <td><strong>Routing Analysis</strong></td>
+                    <td>Generic protocol operation summaries.</td>
+                    <td>Failure diagnosis focuses: Count-to-Infinity errors and detailed architectural solutions.</td>
+                </tr>
+                <tr>
+                    <td><strong>Traffic Engineering</strong></td>
+                    <td>Isolated descriptions of isolated algorithms.</td>
+                    <td>Hybrid performance design: combining Leaky and Token Buckets sequentially.</td>
+                </tr>
+                <tr>
+                    <td><strong>Diagnostic Checking</strong></td>
+                    <td>Basic definition terms.</td>
+                    <td>Analytical validation checking (e.g., assessing UDP checksum limitations).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="section-title" id="blueprint">Strategic Master Blueprint</h2>
+    <div class="chapter-card" style="border-left-color: #1e3a8a;">
+        
+        <h3>Chapter Priority Ranking</h3>
+        <table class="rank-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Chapter Domain</th>
+                    <th>Expected Weightage</th>
+                    <th>Action Strategy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Chapter 3: Network Layer Address Systems</td>
+                    <td>22 - 25 Marks</td>
+                    <td>Master CIDR allocation math and Distance Vector exceptions first.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Chapter 2: Data Link Layer Engineering</td>
+                    <td>20 Marks</td>
+                    <td>Practice Hamming calculations, bit-stuffing rules, and window protocols.</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Chapter 4: Transport Traffic Flow</td>
+                    <td>15 Marks</td>
+                    <td>Review TCP handshakes and traffic bucket combinations.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Chapter 5: Application Protocols & Security</td>
+                    <td>10 Marks</td>
+                    <td>Review short notes on Packet Filters, DNS layouts, and FTP features.</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Chapter 1: Physical Media Layers</td>
+                    <td>5 - 8 Marks</td>
+                    <td>Review core differences between Circuit and Packet Switching styles.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Top 5 High-Probability Questions for the Next Cycle</h3>
+        <ol class="pyq-list" style="padding-left: 0; font-weight: 500;">
+            <li><strong>Asymmetric CIDR Sub-Block Allocation:</strong> Complete structural calculation splitting a custom provider block among varying client sizes.</li>
+            <li><strong>Distance Vector Anomaly Tracking:</strong> Explicit trace of the Count-to-Infinity problem and its fixes (Split Horizon/Poison Reverse).</li>
+            <li><strong>Bit Stuffing Stream Evaluation:</strong> Standard pattern calculation using bit insertion rules after consecutive sequences.</li>
+            <li><strong>Traffic Bucket Optimization:</strong> Comparative mechanics explaining how to combine Leaky and Token bucket architectures.</li>
+            <li><strong>TCP Handshake Exchange Framework:</strong> Step-by-step sequence validation chart showing how connection tracking flags update.</li>
+        </ol>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Academic Pattern Research & Strategy Group. Designed for Exam Efficiency.</p>
+</footer>
+
+</body>
+</html>
